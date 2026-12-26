@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Gram Wallet — Demo</title>
+<style>
+:root{--bg:#101114;--surface:#191b1f;--surface2:#22252b;--line:#2c3038;--muted:#9298a3;--blue:#168cf0;--green:#25bd58;--green2:#38d15e;--white:#f7f8fa}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100dvh}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #65b9ff;outline-offset:3px}
+.app{width:min(100%,480px);min-height:100dvh;margin:auto;padding:calc(15px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -15%,#17283a 0,transparent 45%),#101114}
+.header{height:38px;display:flex;align-items:center;justify-content:space-between;margin:0 2px 19px}.logo{font-size:21px;font-weight:850;letter-spacing:-.7px}.logo span{color:#58b9ff}
+.demo{font-size:9px;letter-spacing:1.2px;color:#7e8b9a;border:1px solid #303b49;border-radius:20px;padding:4px 8px;background:#151c25;opacity:.82}
+.tabs{display:flex;gap:4px;background:#1d2025;border:1px solid #292d34;padding:4px;border-radius:28px;margin-bottom:17px}
+.tabs button{flex:1;padding:10px 4px;background:transparent;color:#a0a5ae;border-radius:22px;font-size:13px;transition:.22s}.tabs button.active{background:#293d52;color:#74c5ff;box-shadow:inset 0 0 0 1px #365a79}
+.screen{display:none;animation:screenIn .32s ease both}.screen.active{display:block}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.balance-card{position:relative;overflow:hidden;border-radius:27px;padding:25px 20px 22px;text-align:center;background:linear-gradient(130deg,#078cf4,#0877e5 60%,#10a7f2);box-shadow:0 14px 38px #007fe52b;isolation:isolate}
+.balance-card:before,.balance-card:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;z-index:-1;animation:float 11s linear infinite}.balance-card:before{width:205px;height:205px;left:-130px;top:-130px}.balance-card:after{width:165px;height:165px;right:-105px;bottom:-125px;animation-direction:reverse}@keyframes float{to{transform:rotate(360deg) scale(1.06)}}
+.balance-label{font-size:13px;color:#d9efff}.balance-amount{font-size:clamp(39px,11vw,49px);font-weight:830;letter-spacing:-1.8px;margin:12px 0 8px;font-variant-numeric:tabular-nums}.balance-sub{display:inline-block;padding:5px 12px;border-radius:18px;background:#ffffff20;color:#e0f5ff;font-size:12px}.account{margin-top:19px;color:#e4f3ff;font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.quick button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;color:#dce1e9;font-size:12px;transition:transform .18s}.quick button:active{transform:scale(.92)}
+.round-icon{width:51px;height:51px;border-radius:50%;background:linear-gradient(145deg,#252a32,#171a20);border:1px solid #303640;display:grid;place-items:center;font-size:22px;box-shadow:0 5px 16px #0003}
+.panel{background:linear-gradient(145deg,#1b1e24,#17191e);border:1px solid #292e36;border-radius:22px;padding:7px 14px;margin-bottom:15px}
+.asset{display:flex;align-items:center;gap:12px;padding:12px 0}.coin{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:linear-gradient(140deg,#55cfff,#0878e8);box-shadow:inset 0 1px 5px #fff4}.coin.usdt{background:linear-gradient(140deg,#38dfce,#078c83)}.coin.ton{background:linear-gradient(140deg,#b7baff,#666bd4)}
+.asset-main{flex:1;min-width:0}.asset-name{font-weight:650}.muted{color:var(--muted);font-size:12px;margin-top:2px}.asset-value{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.asset-value small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.list-button{width:100%;background:none;color:#cbd1db;border-top:1px solid #292e36;padding:12px 2px;text-align:left}.section-title{font-size:17px;font-weight:750;margin:22px 2px 12px}.empty{padding:20px 4px;text-align:center;color:#87909d;font-size:13px}
+.bottomnav{display:flex;justify-content:space-around;position:sticky;bottom:0;background:#151820ed;border:1px solid #2c323d;border-radius:20px;padding:10px 4px;margin-top:19px;backdrop-filter:blur(14px);box-shadow:0 10px 30px #0004}.bottomnav button{display:grid;justify-items:center;gap:3px;background:none;color:#8993a2;font-size:11px}.bottomnav button.active{color:#62baff}.bottomnav b{font-size:19px;font-weight:500}
+.card{background:linear-gradient(145deg,#1d2129,#171a20);border:1px solid #2b313b;border-radius:20px;padding:17px;margin:14px 0}.card h3{margin:0 0 8px}.primary{width:100%;border-radius:15px;padding:15px;background:linear-gradient(100deg,#22b84e,#38ce5a);color:white;font-weight:750;box-shadow:0 7px 18px #24be5530;transition:transform .16s,filter .16s}.primary:active{transform:scale(.985);filter:brightness(1.1)}.secondary{width:100%;border-radius:14px;padding:13px;background:#292e37;margin-top:9px}
+.hidden{display:none!important}
+
+/* Buy / sell full-screen experience */
+.trade-screen{position:fixed;inset:0;z-index:10;display:none;background:#101114;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));}
+.trade-screen.open{display:block;animation:screenIn .25s ease both}.trade-inner{width:min(100%,480px);min-height:calc(100dvh - 30px);margin:auto;padding:0 18px 18px;display:flex;flex-direction:column}
+.trade-top{height:42px;display:flex;align-items:center;justify-content:space-between}.back{width:36px;height:36px;border-radius:50%;background:#242830;color:#d9e0e9;font-size:20px}.trade-title{font-size:17px;font-weight:720}
+.trade-profile{display:flex;align-items:center;justify-content:space-between;margin:16px 0 22px}.profile-pill{display:flex;align-items:center;gap:9px;background:#22252b;border-radius:30px;padding:6px 12px 6px 6px;color:#dfe4eb;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0b9ee8,#39d7a6);font-size:17px}.profile-tools{display:flex;gap:18px;color:#89919c;font-size:21px}
+.amount-area{padding:5px 4px 17px;min-height:155px}.asset-chip{display:inline-flex;align-items:center;gap:7px;background:#282b31;border-radius:22px;padding:6px 11px;color:#adb3bd;font-size:12px}.asset-chip strong{color:#f0f3f7;font-weight:650}.hero-amount{display:flex;align-items:baseline;gap:4px;margin-top:12px;white-space:nowrap;overflow:hidden}.currency-symbol{font-size:clamp(38px,10vw,52px);font-weight:750;color:#9ea4ad}.amount-text{font-size:clamp(54px,14vw,72px);line-height:1.06;font-weight:820;letter-spacing:-3px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}.amount-caption{font-size:12px;color:#7e8794;margin-top:8px}
+.currency-band{margin:0 -18px;background:#25bd58;color:white;min-height:76px;padding:12px 18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;box-shadow:0 8px 20px #1ab44a25;position:relative;z-index:1}.currency-band .band-icon{font-size:20px}.currency-options{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:.4px}.currency-options button{background:none;color:#d8ffe2;padding:4px 2px;border-bottom:2px solid transparent}.currency-options button.selected{color:white;border-color:white}
+.pay-row{margin:0 -18px;background:#1d2025;border-radius:0 0 22px 22px;border:1px solid #292d34;padding:15px 18px;display:flex;align-items:center;gap:11px;box-shadow:0 12px 24px #0003}.money-icon{width:38px;height:38px;border-radius:50%;background:#37c96a;display:grid;place-items:center;font-size:21px}.pay-label{flex:1;font-size:15px}.pay-amount{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.pay-currency{color:#aab2bd;margin-left:4px}
+.receive-row{display:flex;align-items:center;justify-content:space-between;padding:14px 3px 8px;color:#aab2bd;font-size:13px}.receive-row strong{color:#e9edf3;font-size:14px}
+.rate-line{text-align:center;color:#798391;font-size:10px;margin:0 0 8px}
+.trade-bottom{margin-top:auto;padding-top:15px}
+.asset-select{display:flex;justify-content:space-between;align-items:center;background:#1d2229;border:1px solid #303844;border-radius:13px;padding:11px 13px;margin-bottom:12px;font-size:13px}.asset-select select{background:transparent;border:0;color:#f4f6f9;font:inherit;outline:none}.asset-select option{background:#1d2229}
+.buy-button{background:linear-gradient(100deg,#28c64d,#43d33c);height:55px;border-radius:30px;width:100%;font-size:16px;font-weight:760;color:white;box-shadow:0 7px 20px #1bb84632;transition:transform .16s,filter .16s}.buy-button:active{transform:scale(.985);filter:brightness(1.1)}.buy-button:disabled{opacity:.35;box-shadow:none;cursor:not-allowed}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;margin-top:13px}.key{height:52px;border-radius:14px;background:transparent;color:#f3f5f8;font-size:25px;font-weight:450;transition:background .12s,transform .12s}.key:active{background:#2c323b;transform:scale(.94)}.key.utility{font-size:21px;color:#b4bdc9}.keypad-hint{text-align:center;color:#687482;font-size:10px;margin-top:5px}
+.review{margin-top:20px;background:#1c2027;border:1px solid #2e3540;border-radius:20px;padding:18px;text-align:center}.review-amount{font-size:36px;font-weight:800;margin:8px 0}.review-detail{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2b313a;color:#9da7b4;font-size:13px}.review-detail strong{color:#f3f5f8}.review .primary{margin-top:17px}.review .note{font-size:10px;color:#8c98a7;line-height:1.5;margin-top:12px}
+.processing{padding:42px 15px;text-align:center}.spinner{width:58px;height:58px;border:3px solid #33404a;border-top-color:#39d46c;border-radius:50%;margin:0 auto 22px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.processing h3{font-size:19px}.processing p{font-size:13px;color:#929ba8}
+.success{padding:38px 12px 15px;text-align:center;animation:screenIn .35s ease}.success-mark{width:78px;height:78px;border-radius:50%;background:#1c5b3b;color:#7bffab;display:grid;place-items:center;font-size:40px;margin:0 auto 20px;box-shadow:0 0 0 10px #1c5b3b22;animation:successPop .55s cubic-bezier(.2,1.5,.4,1)}@keyframes successPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}.success h2{margin:0 0 8px}.success .sum{font-size:35px;font-weight:820;margin:16px 0}.success p{font-size:13px;color:#a2acb8;line-height:1.5}.success .note{color:#95a1af;font-size:10px}
+.note{font-size:10px;color:#8994a2;text-align:center;letter-spacing:.2px;line-height:1.5;margin:11px 0 0}
+@media(max-height:730px){.trade-profile{margin:9px 0 12px}.amount-area{min-height:125px;padding-bottom:9px}.key{height:44px}.trade-bottom{padding-top:8px}.currency-band{min-height:65px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<main class="app" id="homeApp">
+ <header class="header"><div class="logo">Gram<span>Wallet</span></div><span class="demo">DEMO</span></header>
+ <nav class="tabs"><button class="active" data-page="wallet">Wallet</button><button data-page="market">Market</button><button data-page="agent">Agent</button><button data-page="explore">Explore</button></nav>
+ <section id="wallet" class="screen active">
+  <div class="balance-card"><div class="balance-label">Total balance</div><div class="balance-amount" id="totalBalance">$0.00</div><div class="balance-sub" id="balanceCaption">Your wallet · Ready to start</div><div class="account">My Wallet ✧</div></div>
+  <div class="quick">
+   <button data-open-trade><span class="round-icon">↓</span>Fund</button><button data-open-trade><span class="round-icon">↑</span>Send</button><button data-open-trade><span class="round-icon">⇄</span>Trade</button><button data-page="explore"><span class="round-icon">◎</span>Earn</button>
+  </div>
+  <div class="panel">
+   <div class="asset"><div class="coin">◆</div><div class="asset-main"><div class="asset-name">Gram</div><div class="muted">$5.21</div></div><div class="asset-value" id="gramBalance">0.00 GRAM<small>$0.00</small></div></div>
+   <div class="asset"><div class="coin usdt">₮</div><div class="asset-main"><div class="asset-name">Tether USD <span class="muted">TON</span></div><div class="muted">$1.00</div></div><div class="asset-value" id="usdtBalance">0.00 USDT<small>$0.00</small></div></div>
+   <div class="asset"><div class="coin ton">◆</div><div class="asset-main"><div class="asset-name">Toncoin</div><div class="muted">$3.14</div></div><div class="asset-value" id="tonBalance">0.00 TON<small>$0.00</small></div></div>
+   <button class="list-button" id="allAssets">◉　 Show All Assets <span style="float:right">24　⋮</span></button>
+  </div>
+  <div class="section-title">Recent activity</div><div class="panel" id="history"><div class="empty" id="emptyHistory">No transactions yet</div></div>
+ </section>
+ <section id="market" class="screen"><div class="section-title">Market</div><div class="card"><h3>Market overview</h3><div class="muted">Illustrative prices · not live market data</div></div><div class="panel">
+  <div class="asset"><div class="coin">◆</div><div class="asset-main"><b>Gram</b><div class="muted">GRAM</div></div><div class="asset-value">$5.21<small class="positive">+2.4%</small></div></div>
+  <div class="asset"><div class="coin usdt">₮</div><div class="asset-main"><b>Tether USD</b><div class="muted">USDT</div></div><div class="asset-value">$1.00<small>0.0%</small></div></div>
+  <div class="asset"><div class="coin ton">◆</div><div class="asset-main"><b>Toncoin</b><div class="muted">TON</div></div><div class="asset-value">$3.14<small class="positive">+1.2%</small></div></div>
+ </div><button class="primary" data-open-trade>Open demo buy screen</button></section>
+ <section id="agent" class="screen"><div class="section-title">Agent</div><div class="card"><h3>Wallet assistant</h3><p class="muted">Explore the wallet demo and preview how a sample balance is updated.</p><button class="primary" data-open-trade>Open Buy & Sell</button></div><div class="card"><h3>Quick insight</h3><p class="muted" id="insight">Your demo wallet is ready for its first sample top-up.</p></div></section>
+ <section id="explore" class="screen"><div class="section-title">Explore</div><div class="card"><h3>Discover</h3><p class="muted">A local interface prototype inspired by modern messaging-app wallet patterns.</p><button class="secondary" data-open-trade>Buy & Sell demo</button></div><div class="card"><h3>About this app</h3><p class="muted">Unofficial demo prototype. It is not Gram Wallet, does not connect to a blockchain and cannot store or transfer real money or cryptocurrency.</p></div></section>
+ <nav class="bottomnav"><button class="active" data-page="wallet"><b>⌂</b>Wallet</button><button data-page="market"><b>⌁</b>Market</button><button data-page="agent"><b>✧</b>Agent</button><button data-page="explore"><b>◌</b>Explore</button></nav>
+</main>
+
+<section class="trade-screen" id="tradeScreen" aria-label="Buy and Sell demo">
+ <div class="trade-inner">
+  <header class="header"><div class="logo">Gram<span>Wallet</span></div><span class="demo">DEMO</span></header>
+  <div class="trade-top"><button class="back" id="tradeBack" aria-label="Back">‹</button><div class="trade-title">Buy &amp; Sell</div><button class="back" id="tradeClose" aria-label="Close">×</button></div>
+  <div id="entryState">
+   <div class="trade-profile"><div class="profile-pill"><span class="avatar">◈</span><span>My wallet　⌄</span></div><div class="profile-tools"><span>ⓘ</span><span>⋯</span></div></div>
+   <div class="amount-area">
+    <div class="asset-chip"><strong id="receivePreview">0.00 GRAM</strong><span>↓</span></div>
+    <div class="hero-amount"><span class="currency-symbol" id="symbol">$</span><span class="amount-text" id="amountDisplay">0</span></div>
+    <div class="amount-caption">Enter the amount you want to add</div>
+   </div>
+   <div class="currency-band"><span class="band-icon">▣</span><div class="currency-options"><button class="selected" data-currency="USD">USD</button><span>·</span><button data-currency="EUR">EUR</button><span>·</span><button data-currency="PLN">PLN</button></div></div>
+   <div class="pay-row"><div class="money-icon" id="payIcon">$</div><div class="pay-label">You Pay</div><div><span class="pay-amount" id="payAmount">0.00</span><span class="pay-currency" id="payCurrency">USD</span></div></div>
+   <div class="receive-row"><span>You receive</span><strong id="receiveLine">0.00 GRAM</strong></div>
+   <div class="rate-line" id="rateLine">Demo rate · illustrative only</div>
+   <div class="trade-bottom">
+    <div class="asset-select"><span>Asset to add</span><select id="assetChoice"><option value="GRAM">Gram (GRAM)</option><option value="USDT">Tether USD (USDT)</option><option value="TON">Toncoin (TON)</option></select></div>
+    <button class="buy-button" id="continueBuy" disabled>Buy GRAM</button>
+    <div class="keypad" id="keypad">
+     <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+     <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+     <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+     <button class="key utility" data-key=".">.</button><button class="key" data-key="0">0</button><button class="key utility" data-key="del">⌫</button>
+    </div>
+    <div class="keypad-hint">FAKE · Demo amount entry only</div>
+   </div>
+  </div>
+  <div id="reviewState" class="hidden">
+   <div class="review"><div class="muted">Review demo purchase</div><div class="review-amount" id="reviewPay">$0.00</div><div class="muted" id="reviewReceive">You receive 0 GRAM</div><div style="height:15px"></div><div class="review-detail"><span>Payment currency</span><strong id="reviewCurrency">USD</strong></div><div class="review-detail"><span>Asset</span><strong id="reviewAsset">GRAM</strong></div><div class="review-detail"><span>Demo conversion</span><strong id="reviewRate">Illustrative</strong></div><div class="review-detail"><span>Network fee</span><strong>$0.00</strong></div><button class="primary" id="confirmDemo">Confirm demo purchase</button><button class="secondary" id="editAmount">Edit amount</button><p class="note">FAKE · SIMULATION ONLY · NO PAYMENT WILL BE TAKEN</p></div>
+  </div>
+  <div id="processingState" class="hidden"><div class="processing"><div class="spinner"></div><h3 id="processTitle">Preparing demo purchase…</h3><p id="processText">Updating the sample wallet balance</p><p class="note">FAKE · NO REAL TRANSACTION</p></div></div>
+  <div id="successState" class="hidden"><div class="success"><div class="success-mark">✓</div><h2>Demo purchase complete</h2><p>Your sample wallet balance has been updated.</p><div class="sum" id="successAmount">$0.00</div><p id="successDescription">Added to your demo wallet</p><p class="note">FAKE · DEMO ONLY · NO REAL FUNDS OR CRYPTO WERE MOVED</p><button class="primary" id="successDone" style="margin-top:25px">Done</button></div></div>
+ </div>
+</section>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const prices={GRAM:5.21,USDT:1,TON:3.14},fiat={USD:{symbol:"$",usd:1},EUR:{symbol:"€",usd:1.08},PLN:{symbol:"zł",usd:.25}};
+let input="0",currency="USD",asset="GRAM",balances={GRAM:0,USDT:0,TON:0},total=0,lastAdded={};
+const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cleanInput=()=>{if(input==="")input="0";if(input.length>10)input=input.slice(0,10);};
+function usdAmount(){return (Number(input)||0)*fiat[currency].usd}
+function tokenAmount(){return usdAmount()/prices[asset]}
+function renderAmount(){
+ cleanInput();$("#amountDisplay").textContent=input;$("#symbol").textContent=fiat[currency].symbol;
+ $("#payAmount").textContent=fmt(Number(input)||0);$("#payCurrency").textContent=currency;$("#payIcon").textContent=fiat[currency].symbol;
+ $("#receivePreview").textContent=fmt(tokenAmount(),asset==="USDT"?2:4)+" "+asset;
+ $("#receiveLine").textContent=fmt(tokenAmount(),asset==="USDT"?2:4)+" "+asset;
+ $("#rateLine").textContent=`Indicative demo rate · 1 ${asset} = ${fmt(prices[asset]/fiat[currency].usd,2)} ${currency}`;
+ $("#continueBuy").textContent="Buy "+asset;$("#continueBuy").disabled=!(Number(input)>0);
+}
+function openTrade(){input="0";currency="USD";asset="GRAM";$("#assetChoice").value=asset;$$("[data-currency]").forEach(b=>b.classList.toggle("selected",b.dataset.currency===currency));showTradeState("entry");renderAmount();$("#tradeScreen").classList.add("open");document.body.style.overflow="hidden"}
+function closeTrade(){ $("#tradeScreen").classList.remove("open");document.body.style.overflow="" }
+function showTradeState(name){["entry","review","processing","success"].forEach(s=>$("#"+s+"State").classList.toggle("hidden",s!==name));}
+function addKey(k){
+ if(k==="del"){input=input.length<=1?"0":input.slice(0,-1)}
+ else if(k==="."){if(!input.includes("."))input+="."}
+ else{if(input==="0")input=k;else if(input.replace(".","").length<9){let decimals=input.split(".")[1];if(input.includes(".")&&decimals.length>=2)return;input+=k}}
+ renderAmount();
+ const el=$("#amountDisplay");el.animate?.([{transform:"translateY(4px)",opacity:.65},{transform:"translateY(0)",opacity:1}],{duration:150,easing:"ease-out"});
+}
+$("#keypad").addEventListener("click",e=>{const b=e.target.closest("[data-key]");if(b)addKey(b.dataset.key)});
+document.addEventListener("keydown",e=>{if(!$("#tradeScreen").classList.contains("open")||!$("#entryState").classList.contains("hidden")===false)return;if(/^[0-9.]$/.test(e.key))addKey(e.key);if(e.key==="Backspace")addKey("del");if(e.key==="Escape")closeTrade()});
+$$("[data-currency]").forEach(b=>b.addEventListener("click",()=>{currency=b.dataset.currency;$$("[data-currency]").forEach(x=>x.classList.toggle("selected",x===b));renderAmount()}));
+$("#assetChoice").addEventListener("change",e=>{asset=e.target.value;renderAmount()});
+function showReview(){if(!(Number(input)>0))return;$("#reviewPay").textContent=fiat[currency].symbol+fmt(Number(input));$("#reviewReceive").textContent="You receive "+fmt(tokenAmount(),asset==="USDT"?2:4)+" "+asset;$("#reviewCurrency").textContent=currency;$("#reviewAsset").textContent=asset;$("#reviewRate").textContent="1 "+asset+" = "+fmt(prices[asset]/fiat[currency].usd,2)+" "+currency;showTradeState("review")}
+$("#continueBuy").onclick=showReview;$("#editAmount").onclick=()=>showTradeState("entry");
+function animateBalance(from,to){let start=performance.now(),el=$("#totalBalance");function tick(now){let p=Math.min(1,(now-start)/650),v=from+(to-from)*(1-Math.pow(1-p,3));el.textContent="$"+fmt(v);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+function finishDemoPurchase(){
+ const fiatAmount=Number(input),usd=usdAmount(),tokens=tokenAmount(),old=total;balances[asset]+=tokens;total+=usd;lastAdded={fiatAmount,usd,tokens,currency,asset};
+ showTradeState("processing");
+ const steps=[["Preparing demo purchase…","Checking the sample amount"],["Updating demo wallet…","Applying the local balance change"],["Almost done…","Finishing the visual preview"]];
+ let i=0;function next(){if(i<steps.length){$("#processTitle").textContent=steps[i][0];$("#processText").textContent=steps[i][1];i++;setTimeout(next,480)}else{updateWallet(old);$("#successAmount").textContent=fiat[currency].symbol+fmt(fiatAmount);$("#successDescription").textContent="Added "+fmt(tokens,asset==="USDT"?2:4)+" "+asset+" to this demo wallet";showTradeState("success")}}next();
+}
+function updateWallet(old){
+ animateBalance(old,total);
+ $("#balanceCaption").textContent="Demo wallet · Sample balance";
+ $("#gramBalance").innerHTML=fmt(balances.GRAM,4)+" GRAM<small>$"+fmt(balances.GRAM*prices.GRAM)+"</small>";
+ $("#usdtBalance").innerHTML=fmt(balances.USDT,2)+" USDT<small>$"+fmt(balances.USDT*prices.USDT)+"</small>";
+ $("#tonBalance").innerHTML=fmt(balances.TON,4)+" TON<small>$"+fmt(balances.TON*prices.TON)+"</small>";
+ $("#insight").textContent="Your sample portfolio balance is $"+fmt(total)+".";
+ $("#emptyHistory")?.remove();const row=document.createElement("div");row.className="asset";row.style.borderBottom="1px solid #292e36";row.innerHTML=`<div class="coin">${lastAdded.asset==="USDT"?"₮":"◆"}</div><div class="asset-main"><div class="asset-name">Demo purchase · ${lastAdded.asset}</div><div class="muted">Just now · Simulated</div></div><div class="asset-value" style="color:#42d99a">+${fmt(lastAdded.tokens,lastAdded.asset==="USDT"?2:4)}<small>$${fmt(lastAdded.usd)}</small></div>`;$("#history").prepend(row);
+}
+$("#confirmDemo").onclick=finishDemoPurchase;$("#successDone").onclick=closeTrade;
+$("#tradeBack").onclick=()=>{if(!$("#successState").classList.contains("hidden"))closeTrade();else if(!$("#entryState").classList.contains("hidden"))closeTrade();else showTradeState("entry")};
+$("#tradeClose").onclick=closeTrade;
+$$("[data-open-trade]").forEach(b=>b.addEventListener("click",openTrade));
+$$("[data-page]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.page;if(p==="explore"&&b.hasAttribute("data-open-trade"))return;$$(".screen").forEach(s=>s.classList.toggle("active",s.id===p));$$("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===p))}));
+$("#allAssets").onclick=()=>{const p=$("#allAssets");p.textContent="◉　 Showing 3 demo assets　⌃";setTimeout(()=>p.innerHTML='◉　 Show All Assets <span style="float:right">24　⋮</span>',1800)};
+</script></body></html>
