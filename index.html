@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gram Wallet">
+<meta name="format-detection" content="telephone=no">
 <title>Gram Wallet </title>
 <style>
 :root{--bg:#101114;--surface:#191b1f;--surface2:#22252b;--line:#2c3038;--muted:#9298a3;--blue:#168cf0;--green:#25bd58;--green2:#38d15e;--white:#f7f8fa}
@@ -48,21 +52,186 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-
 .note{font-size:10px;color:#8994a2;text-align:center;letter-spacing:.2px;line-height:1.5;margin:11px 0 0}
 @media(max-height:730px){.trade-profile{margin:9px 0 12px}.amount-area{min-height:125px;padding-bottom:9px}.key{height:44px}.trade-bottom{padding-top:8px}.currency-band{min-height:65px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Screenshot-led wallet home refinement */
+.app{background:#050608;padding:calc(16px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));}
+.main-topbar{display:flex;align-items:center;gap:12px;position:relative;margin:0 0 20px;min-width:0}
+.main-topbar .tabs{flex:1;min-width:0;margin:0;background:linear-gradient(180deg,#202124,#17181b);border:1px solid #383a3e;border-radius:32px;padding:4px;gap:0;box-shadow:inset 0 1px 3px #ffffff12,0 2px 6px #0008}
+.main-topbar .tabs button{padding:11px 3px;font-size:clamp(11px,3.2vw,15px);white-space:nowrap;color:#c0c2c7;border-radius:28px}
+.main-topbar .tabs button.active{background:linear-gradient(180deg,#303238,#25272c);color:#168ff4;box-shadow:0 1px 5px #0008,inset 0 1px 2px #ffffff0c;font-weight:700}
+.profile-avatar{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#52e5d7 0 23%,#0985c5 24% 48%,#f0c64c 49% 70%,#2a2d32 71%);border:3px solid #252a30;box-shadow:0 0 0 2px #16191d;color:#fff;font-size:20px;font-weight:850;text-shadow:0 1px 4px #000}
+.main-demo{position:absolute;right:60px;top:-10px;transform:none;font-size:8px;opacity:.72;z-index:2}
+.balance-card{border-radius:29px;min-height:230px;padding:33px 16px 21px;background:linear-gradient(135deg,#078cf3 0%,#0784f1 54%,#0799ee 100%);box-shadow:0 10px 28px #007ce52c,inset 0 1px 1px #ffffff35;text-align:center}
+.balance-card:before,.balance-card:after{display:none}
+.sparkles{position:absolute;inset:0;pointer-events:none;color:#b8eaff;opacity:.65;font-size:15px}
+.sparkles i{position:absolute;font-style:normal;text-shadow:0 0 9px #fff8;animation:twinkle 3.4s ease-in-out infinite}
+.sparkles i:nth-child(1){left:8%;top:16%;font-size:11px}.sparkles i:nth-child(2){left:21%;top:34%;font-size:18px}.sparkles i:nth-child(3){left:36%;top:13%;font-size:12px}.sparkles i:nth-child(4){right:17%;top:57%;font-size:19px}.sparkles i:nth-child(5){right:29%;top:24%;font-size:25px}.sparkles i:nth-child(6){right:9%;top:42%;font-size:12px}.sparkles i:nth-child(7){left:53%;bottom:17%;font-size:12px}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.16)}}
+.balance-label{display:none}.balance-amount{font-size:clamp(42px,12vw,61px);font-weight:850;letter-spacing:-2px;margin:17px 0 15px;color:#fff;text-shadow:0 1px 1px #ffffff20}
+.balance-sub{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:22px;background:#19b5dc55;color:#7aff9e;font-size:15px;font-weight:650}.balance-sub b{color:#b4f5ff}.balance-sub .chevron{font-size:25px;line-height:12px;color:#8effb0}
+.account{margin-top:27px;color:#e3f4ff;font-size:15px}.qr-mini{font-size:17px;margin-left:4px;opacity:.9}
+.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:19px 0 18px}
+.quick button{gap:7px;font-size:14px;color:#f2f3f5}
+.round-icon{width:100%;height:78px;border-radius:25px;background:linear-gradient(145deg,#202124,#17181a);border:1px solid #303236;box-shadow:inset 0 1px 1px #ffffff0b,0 3px 8px #0008;display:grid;place-items:center}
+.round-icon svg{width:35px;height:35px;fill:none;stroke:#168ff4;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:#1d1d1f;border:1px solid #242528;border-radius:26px;padding:5px 16px;margin-bottom:15px;box-shadow:0 5px 16px #0003}
+.asset{gap:13px;padding:14px 0;min-height:78px}.asset+.asset{border-top:1px solid #303033}
+.coin{width:52px;height:52px;flex:0 0 52px;font-size:21px}.coin svg{width:39px;height:39px}.coin.gram-coin{background:linear-gradient(145deg,#12a8ff,#0076dc)}.coin.usdt{background:linear-gradient(145deg,#26d5c6,#009c91)}
+.asset-name{font-size:17px;font-weight:620;color:#f2f2f3}.muted{font-size:13px;color:#96979c}.asset-value{font-size:17px;font-weight:520;color:#f1f1f3}.asset-value small{font-size:14px;color:#999a9e;margin-top:3px}
+.list-button{display:flex;align-items:center;gap:12px;color:#168ff4;border-top:1px solid #303033;padding:14px 0 12px;font-size:16px}.list-button small{font-size:11px;color:#168ff4;background:#123d68;padding:2px 5px;border-radius:6px}.list-button b{margin-left:auto;letter-spacing:2px;font-size:14px}.all-grid{font-size:30px;line-height:20px;color:#168ff4;width:32px}
+.bottomnav{background:#15171a;border-color:#292c31}
+@media(max-width:390px){.main-topbar{gap:8px}.profile-avatar{width:42px;height:42px;flex-basis:42px}.main-topbar .tabs button{font-size:11px;padding-left:1px;padding-right:1px}.balance-card{min-height:215px}.round-icon{height:68px;border-radius:21px}.coin{width:46px;height:46px;flex-basis:46px}.asset-name,.asset-value{font-size:15px}}
+
+/* V5 compact screenshot-led refinement */
+.app{width:min(100%,460px);padding:calc(10px + env(safe-area-inset-top)) 15px calc(18px + env(safe-area-inset-bottom));}
+.main-topbar{position:sticky;top:0;z-index:5;padding:7px 0 9px;margin:0 0 13px;background:#050608;gap:10px}
+.main-topbar .tabs{padding:3px}
+.main-topbar .tabs button{padding:9px 2px;font-size:clamp(11px,3vw,14px)}
+.profile-avatar{width:43px;height:43px;flex-basis:43px;font-size:18px}
+.main-demo{right:53px;top:-2px;font-size:8px;letter-spacing:1px;padding:3px 7px;background:#101923;border-color:#344252;color:#aab7c6;opacity:.92}
+.balance-card{min-height:0;height:205px;border-radius:26px;padding:26px 13px 17px}
+.balance-amount{font-size:clamp(40px,11vw,53px);letter-spacing:-1.6px;line-height:1.12;margin:12px 0 11px;font-weight:820;text-shadow:none;color:#fff}
+.balance-sub{font-size:13px;padding:6px 12px;gap:6px}
+.account{margin-top:19px;font-size:14px}
+.sparkles{opacity:.52}
+.quick{gap:8px;margin:15px 0 15px}
+.quick button{gap:5px;font-size:13px}
+.round-icon{height:63px;border-radius:20px}
+.round-icon svg{width:31px;height:31px;stroke-width:2.5}
+.panel{border-radius:23px;padding:4px 14px;margin-bottom:13px}
+.asset{gap:11px;padding:11px 0;min-height:68px}
+.coin{width:47px;height:47px;flex-basis:47px}
+.coin svg{width:36px;height:36px}
+.asset-name{font-size:16px}
+.asset-value{font-size:15px;font-weight:520;white-space:nowrap}
+.asset-value small{font-size:13px}
+.asset-extra{display:none}
+.panel.show-extra .asset-extra{display:flex}
+.list-button{padding:12px 0 10px;font-size:15px}
+.all-grid{font-size:27px}
+.section-title{margin:18px 2px 10px;font-size:16px}
+.bottomnav{margin-top:14px}
+@media(max-width:390px){
+ .app{padding-left:14px;padding-right:14px}
+ .balance-card{height:194px;padding-top:24px}
+ .balance-amount{font-size:clamp(38px,11vw,48px)}
+ .round-icon{height:59px;border-radius:18px}
+ .coin{width:44px;height:44px;flex-basis:44px}
+ .asset-name,.asset-value{font-size:14px}
+ .asset-value small{font-size:12px}
+}
+
+
+/* V6 — compact mobile demo refinement */
+.app{
+  width:100%;
+  max-width:460px;
+  padding:calc(8px + env(safe-area-inset-top)) clamp(24px,8.4vw,36px) calc(18px + env(safe-area-inset-bottom));
+  background:#050608;
+}
+.main-topbar{gap:9px;margin:0 0 12px;padding:4px 0 5px}
+.main-topbar .tabs{padding:3px;border-radius:26px}
+.main-topbar .tabs button{font-size:clamp(10px,2.9vw,13px);padding:8px 1px}
+.profile-avatar{width:39px;height:39px;flex-basis:39px;font-size:17px}
+.main-demo{
+  right:47px;top:-5px;
+  font-size:8px;letter-spacing:1px;
+  padding:3px 7px;opacity:1;
+  color:#c2d0df;background:#172332;
+  border-color:#52677d;
+}
+.balance-card{
+  height:174px;min-height:0;
+  padding:20px 10px 13px;
+  border-radius:24px;
+  background:linear-gradient(132deg,#078cf3 0%,#087fe9 58%,#0799ee 100%);
+  box-shadow:0 8px 22px #007ce528,inset 0 1px 1px #ffffff30;
+}
+.balance-amount{
+  display:flex;align-items:baseline;justify-content:center;
+  white-space:nowrap;
+  font-size:clamp(33px,9.3vw,44px);
+  line-height:1.12;font-weight:820;
+  letter-spacing:-1.35px;
+  margin:16px 0 12px;
+  color:#fff;text-shadow:none;
+  font-variant-numeric:tabular-nums;
+}
+.balance-amount .currency-mark{
+  color:#b8e9ff;opacity:.72;
+  font-weight:760;
+  margin-right:.085em;
+  letter-spacing:-1.8px;
+}
+.balance-amount .balance-whole{color:#fff}
+.balance-amount .balance-cents{
+  color:#bceaff;opacity:.78;
+  font-size:.76em;font-weight:760;
+  letter-spacing:-.7px;margin-left:.015em;
+}
+.balance-sub{font-size:12px;padding:5px 10px;gap:5px}
+.account{margin-top:17px;font-size:13px}
+.sparkles{opacity:.42}
+.quick{gap:7px;margin:13px 0 13px}
+.quick button{gap:5px;font-size:12px}
+.round-icon{height:59px;border-radius:18px}
+.round-icon svg{width:29px;height:29px}
+.panel{padding:3px 12px;border-radius:21px;margin-bottom:12px}
+.asset{gap:10px;padding:9px 0;min-height:61px}
+.coin{width:42px;height:42px;flex-basis:42px}
+.coin svg{width:33px;height:33px}
+.asset-name{font-size:15px}
+.muted{font-size:12px}
+.asset-value{font-size:14px;font-weight:500}
+.asset-value small{font-size:12px;margin-top:2px}
+.list-button{padding:10px 0 9px;font-size:14px;gap:9px}
+.all-grid{font-size:25px;width:28px}
+.section-title{font-size:15px;margin:15px 2px 9px}
+@media(max-width:390px){
+  .app{padding-left:clamp(23px,8.4vw,31px);padding-right:clamp(23px,8.4vw,31px)}
+  .balance-card{height:166px;padding-top:18px}
+  .balance-amount{font-size:clamp(31px,9.1vw,38px);margin-top:15px}
+  .round-icon{height:55px;border-radius:17px}
+  .asset-name,.asset-value{font-size:13px}
+  .asset-value small,.muted{font-size:11px}
+}
+
+
+/* Final iPhone/Safari fit: remove the oversized side gutters from the previous draft. */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+body{min-height:100svh;min-height:100dvh;-webkit-text-size-adjust:100%;touch-action:pan-y}
+.app{width:100%;max-width:520px;margin-inline:auto;padding-left:12px;padding-right:12px;min-height:100svh;min-height:100dvh}
+.trade-screen{width:100%;max-width:100vw;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.trade-inner{width:100%;max-width:520px;padding-left:16px;padding-right:16px}
+button,select{-webkit-appearance:none;appearance:none;touch-action:manipulation}
+@media(max-width:390px){.app{padding-left:10px;padding-right:10px}.main-topbar{gap:7px}.main-topbar .tabs button{font-size:10px}.profile-avatar{width:38px;height:38px;flex-basis:38px}}
+@media(display-mode:standalone){.app{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}.trade-screen{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
 </style></head>
 <body>
 <main class="app" id="homeApp">
- <header class="header"><div class="logo">Gram<span>Wallet</span></div><span class="demo"></span></header>
- <nav class="tabs"><button class="active" data-page="wallet">Wallet</button><button data-page="market">Market</button><button data-page="agent">Agent</button><button data-page="explore">Explore</button></nav>
+ <header class="main-topbar">
+  <nav class="tabs"><button class="active" data-page="wallet">Wallet</button><button data-page="market">Market</button><button data-page="agent">Agent</button><button data-page="explore">Explore</button></nav>
+  <button class="profile-avatar" aria-label="Demo profile">G</button><span class="demo main-demo" aria-label="Demo app, no real funds"></span>
+ </header>
  <section id="wallet" class="screen active">
-  <div class="balance-card"><div class="balance-label">Total balance</div><div class="balance-amount" id="totalBalance">$0.00</div><div class="balance-sub" id="balanceCaption">Your wallet · Ready to start</div><div class="account">My Wallet ✧</div></div>
+  <div class="balance-card">
+   <div class="sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>·</i><i>✦</i><i>✧</i></div>
+   <div class="balance-label">Total balance</div>
+   <div class="balance-amount" id="totalBalance" aria-label="Demo balance: zero US dollars"><span class="currency-mark">$</span><span class="balance-whole">0</span><span class="balance-cents">.00</span></div>
+   <div class="balance-sub" id="balanceCaption"><span>+ 0%</span><b>·</b><span>$0.00</span><span class="chevron">›</span></div>
+   <div class="account">My Wallet <span class="qr-mini">▦</span></div>
+  </div>
   <div class="quick">
-   <button data-open-trade><span class="round-icon">↓</span>Fund</button><button data-open-trade><span class="round-icon">↑</span>Send</button><button data-open-trade><span class="round-icon">⇄</span>Trade</button><button data-page="explore"><span class="round-icon">◎</span>Earn</button>
+   <button data-open-trade><span class="round-icon"><svg viewBox="0 0 32 32"><path d="M16 5v20M8 17l8 8 8-8"/></svg></span>Fund</button>
+   <button data-open-trade><span class="round-icon"><svg viewBox="0 0 32 32"><path d="M16 27V7m-8 8 8-8 8 8"/></svg></span>Send</button>
+   <button data-open-trade><span class="round-icon"><svg viewBox="0 0 32 32"><path d="M24 10a10 10 0 0 0-17 5M8 22a10 10 0 0 0 17-5M7 8v7h7m11 9v-7h-7"/></svg></span>Trade</button>
+   <button data-page="explore"><span class="round-icon"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="10" rx="9" ry="5"/><path d="M7 16c1 6 17 6 18 0M7 21c1 6 17 6 18 0"/></svg></span>Earn</button>
   </div>
   <div class="panel">
-   <div class="asset"><div class="coin">◆</div><div class="asset-main"><div class="asset-name">Gram</div><div class="muted">$5.21</div></div><div class="asset-value" id="gramBalance">0.00 GRAM<small>$0.00</small></div></div>
-   <div class="asset"><div class="coin usdt">₮</div><div class="asset-main"><div class="asset-name">Tether USD <span class="muted">TON</span></div><div class="muted">$1.00</div></div><div class="asset-value" id="usdtBalance">0.00 USDT<small>$0.00</small></div></div>
-   <div class="asset"><div class="coin ton">◆</div><div class="asset-main"><div class="asset-name">Toncoin</div><div class="muted">$3.14</div></div><div class="asset-value" id="tonBalance">0.00 TON<small>$0.00</small></div></div>
-   <button class="list-button" id="allAssets">◉　 Show All Assets <span style="float:right">24　⋮</span></button>
+   <div class="asset"><div class="coin gram-coin"><svg viewBox="0 0 40 40"><path d="M20 5 35 20 20 35 5 20Z" fill="#fff"/><path d="m20 11 2.5 6.5L29 20l-6.5 2.5L20 29l-2.5-6.5L11 20l6.5-2.5Z" fill="#45bfff"/></svg></div><div class="asset-main"><div class="asset-name">Gram</div><div class="muted">$5.21</div></div><div class="asset-value" id="gramBalance">0.00 GRAM<small>$0.00</small></div></div>
+   <div class="asset"><div class="coin usdt"><svg viewBox="0 0 40 40"><path d="M20 4 36 20 20 36 4 20Z" fill="#eaffff"/><path d="M11 13h18v4h-7v3.2c5.4.3 9 1.4 9 2.8 0 1.7-5 3-11 3s-11-1.3-11-3c0-1.4 3.6-2.5 9-2.8V17h-7z" fill="#18b6aa"/><path d="M20 26v6" stroke="#18b6aa" stroke-width="2"/></svg></div><div class="asset-main"><div class="asset-name">Tether USD <span class="muted">TON</span></div><div class="muted">$1.00</div></div><div class="asset-value" id="usdtBalance">0.00 USDT<small>$0.00</small></div></div>
+   <div class="asset asset-extra"><div class="coin ton">◆</div><div class="asset-main"><div class="asset-name">Toncoin</div><div class="muted">$3.14</div></div><div class="asset-value" id="tonBalance">0.00 TON<small>$0.00</small></div></div>
+   <button class="list-button" id="allAssets"><span class="all-grid">⠿</span><span>Show All Assets <small>24</small></span><b>•••</b></button>
   </div>
   <div class="section-title">Recent activity</div><div class="panel" id="history"><div class="empty" id="emptyHistory">No transactions yet</div></div>
  </section>
@@ -113,8 +282,27 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const prices={GRAM:5.21,USDT:1,TON:3.14},fiat={USD:{symbol:"$",usd:1},EUR:{symbol:"€",usd:1.08},PLN:{symbol:"zł",usd:.25}};
-let input="0",currency="USD",asset="GRAM",balances={GRAM:0,USDT:0,TON:0},total=0,lastAdded={};
+let input="0",currency="USD",asset="GRAM",balances={GRAM:0,USDT:0,TON:0},total=0,lastAdded={},purchaseBusy=false;
+const STORAGE_KEY="gram-wallet-demo-state-v7";
+function loadDemoState(){
+ try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(saved&&saved.balances&&Number.isFinite(Number(saved.total))){balances={GRAM:Math.max(0,Number(saved.balances.GRAM)||0),USDT:Math.max(0,Number(saved.balances.USDT)||0),TON:Math.max(0,Number(saved.balances.TON)||0)};total=Math.max(0,Number(saved.total)||0)}}catch(_){/* Storage may be unavailable in private browsing; the demo still works in memory. */}
+}
+function saveDemoState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({balances,total}))}catch(_){/* Keep the current session usable if storage is blocked. */}}
+function restoreWallet(){
+ $("#totalBalance").innerHTML=walletMoneyHTML(total);
+ $("#balanceCaption").innerHTML=`<span>+ 0%</span><b>·</b><span>$${fmt(total).replace(/,/g," ")}</span><span class="chevron">›</span>`;
+ $("#gramBalance").innerHTML=fmt(balances.GRAM,4)+" GRAM<small>$"+fmt(balances.GRAM*prices.GRAM)+"</small>";
+ $("#usdtBalance").innerHTML=fmt(balances.USDT,2)+" USDT<small>$"+fmt(balances.USDT*prices.USDT)+"</small>";
+ $("#tonBalance").innerHTML=fmt(balances.TON,4)+" TON<small>$"+fmt(balances.TON*prices.TON)+"</small>";
+ if(total>0)$("#insight").textContent="Your sample portfolio balance is $"+fmt(total)+".";
+}
 const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const walletMoneyHTML=(n)=>{
+ const fixed=Number(n||0).toFixed(2);
+ const [whole,cents]=fixed.split(".");
+ const spaced=whole.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+ return `<span class="currency-mark">$</span><span class="balance-whole">${spaced}</span><span class="balance-cents">.${cents}</span>`;
+};
 const cleanInput=()=>{if(input==="")input="0";if(input.length>10)input=input.slice(0,10);};
 function usdAmount(){return (Number(input)||0)*fiat[currency].usd}
 function tokenAmount(){return usdAmount()/prices[asset]}
@@ -126,8 +314,8 @@ function renderAmount(){
  $("#rateLine").textContent=`Indicative demo rate · 1 ${asset} = ${fmt(prices[asset]/fiat[currency].usd,2)} ${currency}`;
  $("#continueBuy").textContent="Buy "+asset;$("#continueBuy").disabled=!(Number(input)>0);
 }
-function openTrade(){input="0";currency="USD";asset="GRAM";$("#assetChoice").value=asset;$$("[data-currency]").forEach(b=>b.classList.toggle("selected",b.dataset.currency===currency));showTradeState("entry");renderAmount();$("#tradeScreen").classList.add("open");document.body.style.overflow="hidden"}
-function closeTrade(){ $("#tradeScreen").classList.remove("open");document.body.style.overflow="" }
+function openTrade(){if(purchaseBusy)return;input="0";currency="USD";asset="GRAM";$("#assetChoice").value=asset;$$("[data-currency]").forEach(b=>b.classList.toggle("selected",b.dataset.currency===currency));showTradeState("entry");renderAmount();$("#tradeScreen").classList.add("open");document.body.style.overflow="hidden"}
+function closeTrade(){ if(purchaseBusy)return; $("#tradeScreen").classList.remove("open");document.body.style.overflow="" }
 function showTradeState(name){["entry","review","processing","success"].forEach(s=>$("#"+s+"State").classList.toggle("hidden",s!==name));}
 function addKey(k){
  if(k==="del"){input=input.length<=1?"0":input.slice(0,-1)}
@@ -142,16 +330,17 @@ $$("[data-currency]").forEach(b=>b.addEventListener("click",()=>{currency=b.data
 $("#assetChoice").addEventListener("change",e=>{asset=e.target.value;renderAmount()});
 function showReview(){if(!(Number(input)>0))return;$("#reviewPay").textContent=fiat[currency].symbol+fmt(Number(input));$("#reviewReceive").textContent="You receive "+fmt(tokenAmount(),asset==="USDT"?2:4)+" "+asset;$("#reviewCurrency").textContent=currency;$("#reviewAsset").textContent=asset;$("#reviewRate").textContent="1 "+asset+" = "+fmt(prices[asset]/fiat[currency].usd,2)+" "+currency;showTradeState("review")}
 $("#continueBuy").onclick=showReview;$("#editAmount").onclick=()=>showTradeState("entry");
-function animateBalance(from,to){let start=performance.now(),el=$("#totalBalance");function tick(now){let p=Math.min(1,(now-start)/650),v=from+(to-from)*(1-Math.pow(1-p,3));el.textContent="$"+fmt(v);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+function animateBalance(from,to){let start=performance.now(),el=$("#totalBalance");function tick(now){let p=Math.min(1,(now-start)/720),v=from+(to-from)*(1-Math.pow(1-p,3));el.innerHTML=walletMoneyHTML(v);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
 function finishDemoPurchase(){
+ if(purchaseBusy||!(Number(input)>0))return;purchaseBusy=true;$("#confirmDemo").disabled=true;
  const fiatAmount=Number(input),usd=usdAmount(),tokens=tokenAmount(),old=total;balances[asset]+=tokens;total+=usd;lastAdded={fiatAmount,usd,tokens,currency,asset};
  showTradeState("processing");
  const steps=[["Preparing demo purchase…","Checking the sample amount"],["Updating demo wallet…","Applying the local balance change"],["Almost done…","Finishing the visual preview"]];
- let i=0;function next(){if(i<steps.length){$("#processTitle").textContent=steps[i][0];$("#processText").textContent=steps[i][1];i++;setTimeout(next,480)}else{updateWallet(old);$("#successAmount").textContent=fiat[currency].symbol+fmt(fiatAmount);$("#successDescription").textContent="Added "+fmt(tokens,asset==="USDT"?2:4)+" "+asset+" to this demo wallet";showTradeState("success")}}next();
+ let i=0;function next(){if(i<steps.length){$("#processTitle").textContent=steps[i][0];$("#processText").textContent=steps[i][1];i++;setTimeout(next,480)}else{updateWallet(old);purchaseBusy=false;$("#confirmDemo").disabled=false;$("#successAmount").textContent=fiat[currency].symbol+fmt(fiatAmount);$("#successDescription").textContent="Added "+fmt(tokens,asset==="USDT"?2:4)+" "+asset+" to this demo wallet";showTradeState("success")}}next();
 }
 function updateWallet(old){
- animateBalance(old,total);
- $("#balanceCaption").textContent="Demo wallet · Sample balance";
+ saveDemoState();animateBalance(old,total);
+ $("#balanceCaption").innerHTML=`<span>+ 0%</span><b>·</b><span>$${fmt(total).replace(/,/g," ")}</span><span class="chevron">›</span>`;
  $("#gramBalance").innerHTML=fmt(balances.GRAM,4)+" GRAM<small>$"+fmt(balances.GRAM*prices.GRAM)+"</small>";
  $("#usdtBalance").innerHTML=fmt(balances.USDT,2)+" USDT<small>$"+fmt(balances.USDT*prices.USDT)+"</small>";
  $("#tonBalance").innerHTML=fmt(balances.TON,4)+" TON<small>$"+fmt(balances.TON*prices.TON)+"</small>";
@@ -159,9 +348,10 @@ function updateWallet(old){
  $("#emptyHistory")?.remove();const row=document.createElement("div");row.className="asset";row.style.borderBottom="1px solid #292e36";row.innerHTML=`<div class="coin">${lastAdded.asset==="USDT"?"₮":"◆"}</div><div class="asset-main"><div class="asset-name">Demo purchase · ${lastAdded.asset}</div><div class="muted">Just now · Simulated</div></div><div class="asset-value" style="color:#42d99a">+${fmt(lastAdded.tokens,lastAdded.asset==="USDT"?2:4)}<small>$${fmt(lastAdded.usd)}</small></div>`;$("#history").prepend(row);
 }
 $("#confirmDemo").onclick=finishDemoPurchase;$("#successDone").onclick=closeTrade;
-$("#tradeBack").onclick=()=>{if(!$("#successState").classList.contains("hidden"))closeTrade();else if(!$("#entryState").classList.contains("hidden"))closeTrade();else showTradeState("entry")};
+$("#tradeBack").onclick=()=>{if(purchaseBusy)return;if(!$("#successState").classList.contains("hidden"))closeTrade();else if(!$("#entryState").classList.contains("hidden"))closeTrade();else showTradeState("entry")};
 $("#tradeClose").onclick=closeTrade;
 $$("[data-open-trade]").forEach(b=>b.addEventListener("click",openTrade));
 $$("[data-page]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.page;if(p==="explore"&&b.hasAttribute("data-open-trade"))return;$$(".screen").forEach(s=>s.classList.toggle("active",s.id===p));$$("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===p))}));
-$("#allAssets").onclick=()=>{const p=$("#allAssets");p.textContent="◉　 Showing 3 demo assets　⌃";setTimeout(()=>p.innerHTML='◉　 Show All Assets <span style="float:right">24　⋮</span>',1800)};
+loadDemoState();restoreWallet();
+$("#allAssets").onclick=()=>{const panel=$("#allAssets").closest(".panel");const expanded=panel.classList.toggle("show-extra");$("#allAssets").innerHTML=expanded?'<span class="all-grid">⠿</span><span>Show Less</span><b>⌃</b>':'<span class="all-grid">⠿</span><span>Show All Assets <small>24</small></span><b>•••</b>';};
 </script></body></html>
